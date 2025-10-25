@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darsh_Diving Hurghada (DD) - Professional Red Sea Diving Experiences</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #006994;
+            --turquoise: #00B4D8;
+            --light-turquoise: #A8DADC;
+            --white: #FFFFFF;
+            --dark-blue: #023E8A;
+            --accent-teal: #0077B6;
+            --shadow: 0 8px 32px rgba(0, 105, 148, 0.2);
+            --shadow-3d: 0 20px 40px rgba(0, 105, 148, 0.15);
+            --gradient-ocean: linear-gradient(135deg, var(--primary-blue), var(--turquoise), var(--accent-teal));
+            --gradient-light: linear-gradient(135deg, var(--light-turquoise), var(--white));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-blue);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 25px rgba(0, 105, 148, 0.25);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary-blue);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 1rem;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 50%;
+            background: var(--gradient-ocean);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--turquoise);
+            transform: translateY(-2px);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        #hero {
+            height: 100vh;
+            background: var(--gradient-ocean), 
+                        url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            background-blend-mode: multiply;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(transparent, var(--light-turquoise), var(--turquoise));
+            z-index: 1;
+        }
+
+        .hero-content {
+            z-index: 2;
+            position: relative;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.6);
+        }
+
+        .hero-content p {
+            font-size: 1.6rem;
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 2.5rem;
+            margin: 0.5rem;
+            background: var(--white);
+            color: var(--primary-blue);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn.primary {
+            background: var(--turquoise);
+            color: var(--white);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 180, 216, 0.4);
+        }
+
+        .btn.secondary {
+            background: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn.secondary:hover {
+            background: var(--white);
+            color: var(--primary-blue);
+        }
+
+        #about {
+            background: var(--gradient-light);
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            text-align: left;
+            border-radius: 25px;
+            margin: 2rem auto;
+            overflow: hidden;
+            box-shadow: var(--shadow-3d);
+            position: relative;
+        }
+
+        #about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-ocean);
+        }
+
+        .about-image {
+            flex: 1;
+            max-width: 450px;
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 25px 0 0 25px;
+            transition: transform 0.4s ease;
+        }
+
+        #about:hover .about-image img {
+            transform: scale(1.05);
+        }
+
+        .about-content {
+            flex: 1.2;
+            padding: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        #about h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--primary-blue);
+            position: relative;
+        }
+
+        #about h2::after {
+            content: '';
+            position: absolute;
+            bottom: -0.5rem;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--gradient-ocean);
+            border-radius: 2px;
+        }
+
+        #about p {
+            font-size: 1.1rem;
+            margin-bottom: 1.8rem;
+            font-weight: 300;
+            color: var(--dark-blue);
+        }
+
+        .about-quote {
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--accent-teal);
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: rgba(0, 180, 216, 0.1);
+            border-left: 4px solid var(--turquoise);
+            border-radius: 0 10px 10px 0;
+        }
+
+        .about-highlights {
+            list-style: none;
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        .about-highlights li {
+            padding: 0.8rem 0;
+            font-size: 1.1rem;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+
+        .about-highlights li:hover {
+            color: var(--turquoise);
+        }
+
+        .about-highlights li::before {
+            content: "\f0e7";
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--turquoise);
+            font-size: 1.3rem;
+            margin-right: 1rem;
+        }
+
+        #trips, #courses {
+            background: var(--white);
+        }
+
+        #trips h2, #courses h2, #languages h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+            position: relative;
+        }
+
+        #trips h2::after, #courses h2::after, #languages h2::after {
+            content: '';
+            position: absolute;
+            bottom: -0.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--gradient-ocean);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            margin-bottom: 4rem;
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: var(--dark-blue);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.5s ease;
+            position: relative;
+            border: 1px solid rgba(0, 105, 148, 0.1);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-ocean);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-12px) rotateX(8deg);
+            box-shadow: 0 20px 50px rgba(0, 105, 148, 0.25);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.08);
+        }
+
+        .card-content {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-weight: 600;
+            font-size: 1.4rem;
+        }
+
+        .card p {
+            color: var(--dark-blue);
+            margin-bottom: 0;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        #courses .grid {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .course-icon {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .course-icon {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        #languages {
+            background: var(--gradient-ocean);
+            color: var(--white);
+            text-align: center;
+            perspective: 1200px;
+            overflow: hidden;
+        }
+
+        #languages::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23A8DADC" opacity="0.1"><path d="M0,0 Q250,100 500,0 T1000,0 V100 H0 Z"/></svg>') bottom repeat-x;
+        }
+
+        .languages-container {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            perspective: 1200px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .lang-item {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 2.5rem 1.5rem;
+            box-shadow: var(--shadow-3d);
+            transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transform-style: preserve-3d;
+            position: relative;
+            width: 160px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .lang-item:hover {
+            transform: rotateY(180deg) translateY(-10px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .lang-front, .lang-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 25px;
+            padding: 1.5rem;
+            transition: all 0.7s ease;
+        }
+
+        .lang-front {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .lang-back {
+            background: var(--white);
+            color: var(--dark-blue);
+            transform: rotateY(180deg);
+            box-shadow: inset 0 2px 10px rgba(0, 105, 148, 0.1);
+        }
+
+        .lang-flag {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        .lang-name {
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .lang-back .lang-description {
+            font-size: 0.95rem;
+            font-weight: 300;
+            text-align: center;
+            padding: 0 0.5rem;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        #contact {
+            background: var(--white);
+            text-align: center;
+        }
+
+        #contact h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+        }
+
+        #contact .section-subtitle {
+            color: var(--dark-blue);
+            margin-bottom: 4rem;
+        }
+
+        .contact-links a {
+            margin: 0 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            background: var(--dark-blue);
+            color: var(--white);
+            text-align: center;
+            padding: 2.5rem;
+            font-weight: 300;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .hero-content p {
+                font-size: 1.3rem;
+            }
+
+            section {
+                padding: 4rem 1rem;
+            }
+
+            #about {
+                flex-direction: column;
+                margin: 1rem;
+                border-radius: 20px;
+            }
+
+            .about-image img {
+                border-radius: 20px 20px 0 0;
+                height: 300px;
+            }
+
+            .about-content {
+                padding: 2rem;
+            }
+
+            .languages-container {
+                gap: 2rem;
+            }
+
+            .lang-item {
+                width: 140px;
+                padding: 2rem 1rem;
+            }
+
+            .lang-flag {
+                font-size: 3.5rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .card {
+            animation: fadeInUp 1s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <nav id="nav">
+        <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#trips">Trips</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#languages">Languages</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Welcome to Darsh_Diving Hurghada (DD)</h1>
+            <p>Experience the Red Sea with a 5-year certified diving captain.</p>
+            <a href="https://wa.me/201033311146" class="btn primary" target="_blank">Book Now</a>
+            <a href="#trips" class="btn secondary">Explore Trips</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="about-image">
+            <img src="https://divemagazine.com/wp-content/uploads/walaa-hafez-record.webp" alt="Captain Darsh">
+        </div>
+        <div class="about-content">
+            <h2>About Captain Darsh</h2>
+            <p>Captain Darsh is a seasoned PADI-certified professional diving instructor with over 5 years of hands-on experience navigating the breathtaking depths of the Red Sea. His unwavering commitment to safety, combined with a deep passion for marine conservation, ensures every dive is not just an adventure, but a transformative journey.</p>
+            <div class="about-quote">"Diving with Darsh isn't just a trip—it's a gateway to the soul of the ocean."</div>
+            <p>Darsh_Diving Hurghada (DD) stands for excellence in underwater exploration. We provide top-tier, modern equipment and uphold the strictest international safety protocols, available 7 days a week for your ultimate convenience.</p>
+            <ul class="about-highlights">
+                <li>Advanced PADI Certifications</li>
+                <li>Personalized Dive Guidance</li>
+                <li>State-of-the-Art Gear</li>
+                <li>Focus on Safety & Sustainability</li>
+                <li>5+ Years of Expertise</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="trips">
+        <h2>Our Exciting Trips</h2>
+        <p class="section-subtitle">Choose from private charters or group excursions tailored to your adventure level.</p>
+        <div class="grid">
+            <div class="card">
+                <img src="https://media.tacdn.com/media/attractions-splice-spp-674x446/07/99/07/1c.jpg" alt="Beginner Diving">
+                <div class="card-content">
+                    <h3>Beginner Diving Trips</h3>
+                    <p>Gentle introductions to scuba diving in shallow, vibrant reefs. Perfect for first-timers with guided instruction.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://www.aquariusredsea.com/homeasset/family.webp" alt="Professional Diving">
+                <div class="card-content">
+                    <h3>Professional Diving Trips</h3>
+                    <p>Advanced dives to wrecks and deep walls for experienced divers seeking thrilling challenges.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://cdn.projectexpedition.com/photos/249983touractivity52189d91d43d4e8a9e704a4b74ba4df2_sized.jpg" alt="Snorkeling">
+                <div class="card-content">
+                    <h3>Snorkeling Trips</h3>
+                    <p>Explore colorful coral gardens from the surface, ideal for families and non-divers.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/09/2d/fe/2e.jpg" alt="Dolphin House">
+                <div class="card-content">
+                    <h3>Dolphin House Trips</h3>
+                    <p>Swim alongside playful dolphins in their natural habitat at this magical Red Sea spot.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://www.falconadventure.com/uploads/tourGallery/gallery/201821142043159.jpg" alt="Speed Boat">
+                <div class="card-content">
+                    <h3>Speed Boat Trips</h3>
+                    <p>High-speed adventures across the sea to remote dive sites with adrenaline-pumping transfers.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://cdn.getyourguide.com/img/location/6082a8491c61d-wide.jpeg/99.jpg" alt="Orange Bay Island">
+                <div class="card-content">
+                    <h3>Orange Bay Island Trips</h3>
+                    <p>Relax on pristine beaches with snorkeling and beach BBQs on this tropical paradise.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://res.klook.com/image/upload/w_750,h_469,c_fill,q_85/w_80,x_15,y_15,g_south_west,l_Klook_water_br_trans_yhcmh3/activities/dxsww2r4b1yfzzdmfqot.jpg" alt="Hulhula Island">
+                <div class="card-content">
+                    <h3>Hulhula Island Trips</h3>
+                    <p>Discover untouched reefs and marine life around this secluded island gem.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="courses">
+        <h2>Diving Courses</h2>
+        <p class="section-subtitle">From novice to pro, earn globally recognized certifications in a safe, fun environment.</p>
+        <div class="grid">
+            <div class="card">
+                <div class="course-icon">🦈</div>
+                <div class="card-content">
+                    <h3>Beginner (Discover Scuba)</h3>
+                    <p>Try diving without commitment – a shallow pool and sea session to spark your passion.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="course-icon">🐟</div>
+                <div class="card-content">
+                    <h3>Open Water Diver</h3>
+                    <p>Become a certified diver ready for independent adventures worldwide.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="course-icon">🐠</div>
+                <div class="card-content">
+                    <h3>Advanced Open Water</h3>
+                    <p>Master navigation, deep dives, and night explorations for greater depths.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="course-icon">🏆</div>
+                <div class="card-content">
+                    <h3>Professional Levels</h3>
+                    <p>Rescue Diver to Divemaster – step towards leading your own dives.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="languages">
+        <h2>We Speak Your Language</h2>
+        <p class="section-subtitle" style="color: rgba(255,255,255,0.9);">Communicate comfortably with our multilingual team during your dive adventure.</p>
+        <div class="languages-container">
+            <div class="lang-item">
+                <div class="lang-front">
+                    <div class="lang-flag">🇸🇦</div>
+                    <p class="lang-name">Arabic</p>
+                </div>
+                <div class="lang-back">
+                    <p class="lang-description">Native speakers ready to guide you through the Red Sea in your mother tongue.</p>
+                </div>
+            </div>
+            <div class="lang-item">
+                <div class="lang-front">
+                    <div class="lang-flag">🇺🇸</div>
+                    <p class="lang-name">English</p>
+                </div>
+                <div class="lang-back">
+                    <p class="lang-description">Fluent English support for seamless communication on every dive.</p>
+                </div>
+            </div>
+            <div class="lang-item">
+                <div class="lang-front">
+                    <div class="lang-flag">🇩🇪</div>
+                    <p class="lang-name">German</p>
+                </div>
+                <div class="lang-back">
+                    <p class="lang-description">Experienced German-speaking instructors for your underwater exploration.</p>
+                </div>
+            </div>
+            <div class="lang-item">
+                <div class="lang-front">
+                    <div class="lang-flag">🇷🇺</div>
+                    <p class="lang-name">Russian</p>
+                </div>
+                <div class="lang-back">
+                    <p class="lang-description">Russian language services to enhance your diving experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Get in Touch</h2>
+        <p class="section-subtitle">For bookings and inquiries, reach out directly via WhatsApp or Instagram.</p>
+        <div class="contact-links">
+            <a href="https://wa.me/201033311146" class="btn primary" target="_blank"><i class="fab fa-whatsapp" style="margin-right: 0.5rem;"></i>Chat on WhatsApp</a>
+            <a href="https://www.instagram.com/mostafaamohamed225?igsh=MTFhdXNuM201Y2Frag==" class="btn secondary" target="_blank"><i class="fab fa-instagram" style="margin-right: 0.5rem;"></i>Follow on Instagram</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Darsh_Diving Hurghada (DD). All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Nav scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Staggered animation for cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = `${index * 0.15}s`;
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.15}s`;
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
